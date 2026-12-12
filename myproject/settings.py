@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'mainapp',
     'LAB1_hobby',
+    'taskboard',
 ]
 
 MIDDLEWARE = [

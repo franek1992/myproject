@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskBoard – Lab 3</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; }
+        .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+        .filters button { padding: 6px 12px; cursor: pointer; }
+        .filters button.active { font-weight: bold; border: 2px solid #222; }
+        .message { padding: 10px 14px; border-radius: 6px; margin: 12px 0; display: none; }
+        .message.error { display: block; background: #ffe5e5; color: #8a1111; border: 1px solid #e08c8c; }
+        .message.info { display: block; background: #e8f4ff; color: #0c4a7a; border: 1px solid #8bc3f5; }
+        ul#task-list { list-style: none; padding: 0; }
+        .task-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 8px; }
+        .task-item.completed .task-title { text-decoration: line-through; color: #6c757d; }
+        .task-item.active .task-title { font-weight: 500; color: #111; }
+        .task-actions { display: flex; gap: 8px; }
+        form#task-form { display: flex; gap: 8px; }
+        form#task-form input { flex: 1; padding: 8px 10px; }
+        form#task-form button { padding: 8px 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>TaskBoard</h1>
+
+    <form id="task-form" novalidate>
+        <input id="task-input" type="text" placeholder="Wpisz nowe zadanie..." maxlength="255">
+        <button type="submit">Dodaj</button>
+    </form>
+
+    <div id="message-box" class="message" role="alert"></div>
+
+    <div class="toolbar">
+        <div class="filters">
+            <button type="button" data-filter="all" class="active">Wszystkie</button>
+            <button type="button" data-filter="active">Aktywne</button>
+            <button type="button" data-filter="completed">Ukończone</button>
+        </div>
+        <div id="counters">
+            Wszystkich zadań: <strong id="total-count">0</strong> |
+            Ukończonych: <strong id="completed-count">0</strong>
+        </div>
+    </div>
+
+    <ul id="task-list"></ul>
+
+    <script src="{% static 'taskboard/app.js' %}"></script>
+</body>
+</html>
