@@ -1,0 +1,19 @@
+{% extends "LAB1_hobby/base.html" %}
+{% load static %}
+
+{% block content %}
+<article class="photo-detail">
+    <a href="{% url 'lab1_gallery' %}">&larr; Powrót do galerii</a>
+    <h1>{{ photo.title }}</h1>
+    <p><strong>Data wykonania:</strong> {{ photo.photo_date|date:"Y-m-d" }}</p>
+    <p><strong>Sprzęt / obiektyw:</strong> {{ photo.camera_model|default:"Brak danych" }}</p>
+    <p><strong>Wyróżnione:</strong> {% if photo.is_featured %}Tak{% else %}Nie{% endif %}</p>
+
+    {% if photo.image_filename %}
+        <img src="{% static 'LAB1_hobby/images/' %}{{ photo.image_filename }}" alt="{{ photo.title }}">
+    {% endif %}
+
+    <h2>Opis</h2>
+    <p>{{ photo.description|linebreaksbr }}</p>
+</article>
+{% endblock %}
