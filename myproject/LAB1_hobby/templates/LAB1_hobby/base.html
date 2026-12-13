@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Moja Pasja{% endblock %}</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: #222;
+        }
+        header {
+            background: #2c3e50;
+            color: #fff;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 1.75rem;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            background: #34495e;
+            padding: 14px 16px;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        nav a:hover {
+            text-decoration: underline;
+            color: #7cc4fa;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 28px 16px;
+            flex-grow: 1;
+        }
+        .content {
+            background: #fff;
+            padding: 28px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 900px;
+            box-sizing: border-box;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+        .photo-detail img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            margin: 12px 0;
+        }
+        .api-section {
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 2px solid #e9ecef;
+        }
+        .api-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin: 14px 0;
+        }
+        .api-controls select,
+        .api-controls button {
+            padding: 8px 14px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.95rem;
+        }
+        .api-controls button {
+            background: #2c3e50;
+            color: #fff;
+            border-color: #2c3e50;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .api-controls button:hover {
+            background: #1e2b37;
+        }
+        .status-box {
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin: 10px 0;
+            display: none;
+        }
+        .status-box.loading {
+            display: block;
+            background: #e8f4ff;
+            color: #0c4a7a;
+            border: 1px solid #8bc3f5;
+        }
+        .status-box.error {
+            display: block;
+            background: #ffe5e5;
+            color: #8a1111;
+            border: 1px solid #e08c8c;
+        }
+        .status-box.empty {
+            display: block;
+            background: #f8f9fa;
+            color: #495057;
+            border: 1px solid #dee2e6;
+        }
+        .api-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 14px;
+        }
+        .api-card {
+            border: 1px solid #d0d7de;
+            border-radius: 8px;
+            padding: 14px;
+            width: 250px;
+            background: #fafbfc;
+            box-sizing: border-box;
+        }
+        .api-card h4 {
+            margin: 0 0 8px 0;
+            color: #1f2937;
+        }
+        .api-card p {
+            margin: 4px 0;
+            font-size: 0.92rem;
+        }
+        .badge-featured {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            background: #fef3c7;
+            color: #92400e;
+            font-weight: 600;
+            font-size: 0.82rem;
+        }
+        .badge-standard {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            background: #e5e7eb;
+            color: #374151;
+            font-size: 0.82rem;
+        }
+        footer {
+            text-align: center;
+            padding: 14px;
+            background: #2c3e50;
+            color: #fff;
+            margin-top: auto;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Moje Hobby: Fotografia</h1>
+    </header>
+    <nav>
+        <a href="{% url 'main_home' %}">Wróć do Kafelków</a>
+        <a href="{% url 'lab1_home' %}">Start</a>
+        <a href="{% url 'lab1_about' %}">O hobby</a>
+        <a href="{% url 'lab1_gallery' %}">Galeria</a>
+        <a href="{% url 'taskboard_page' %}">TaskBoard (LAB 3)</a>
+    </nav>
+    <main class="container">
+        <section class="content">
+            {% block content %}{% endblock %}
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 Laboratorium – Programowanie Internetowe</p>
+    </footer>
+</body>
+</html>

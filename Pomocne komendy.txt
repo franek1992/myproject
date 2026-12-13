@@ -1,0 +1,19 @@
+cd /home/franek/mojeZadania
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+
+
+cd /home/franek/mojeZadania
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+
+
+
+cd myproject
+python manage.py migrate
+python manage.py runserver
+
+
+python manage.py createsuperuser

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wybór Laboratorium</title>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; background: #eaeaea; text-align: center; padding: 50px 20px; }
+        h1 { margin-bottom: 40px; color: #222; }
+        .grid { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; max-width: 960px; margin: 0 auto; }
+        .tile {
+            background: #007bff; color: white; padding: 32px 24px; border-radius: 10px;
+            text-decoration: none; font-size: 1.25rem; font-weight: bold;
+            width: 210px; transition: transform 0.25s, background 0.25s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+        }
+        .tile span { display: block; font-size: 0.9rem; font-weight: normal; margin-top: 8px; opacity: 0.92; }
+        .tile:hover { background: #0056b3; transform: translateY(-3px); }
+        .tile.secondary { background: #2c3e50; }
+        .tile.secondary:hover { background: #1a252f; }
+    </style>
+</head>
+<body>
+    <h1>Zadania z Programowania Internetowego</h1>
+    <div class="grid">
+        <a href="{% url 'lab1_home' %}" class="tile">
+            LAB 1 &amp; LAB 4
+            <span>Hobby + API fetch()</span>
+        </a>
+        <a href="{% url 'lab1_gallery' %}" class="tile">
+            LAB 2
+            <span>Galeria zdjęć (ORM)</span>
+        </a>
+        <a href="{% url 'taskboard_page' %}" class="tile secondary">
+            LAB 3
+            <span>TaskBoard (JS + API)</span>
+        </a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends "LAB1_hobby/base.html" %}
+{% load static %}
+
+{% block content %}
+    <h2>{{ hobby_name }}</h2>
+    <p>{{ description }}</p>
+
+    <section class="api-section" aria-labelledby="api-heading">
+        <h3 id="api-heading">Podgląd kolekcji zdjęć przez API (fetch + JSON)</h3>
+        <p>Wybierz filtr i kliknij przycisk, aby pobrać aktualne rekordy z bazy danych Django bez przeładowania strony.</p>
+
+        <div class="api-controls">
+            <label for="featured-filter">Filtr wyróżnienia:</label>
+            <select id="featured-filter">
+                <option value="">Wszystkie zdjęcia</option>
+                <option value="true">Tylko wyróżnione</option>
+                <option value="false">Tylko standardowe</option>
+            </select>
+
+            <button type="button" id="load-photos-btn">Wczytaj dane</button>
+        </div>
+
+        <div id="api-loading" class="status-box loading" role="status">Ładowanie danych z serwera...</div>
+        <div id="api-message" class="status-box" role="alert"></div>
+        <div id="api-results" class="api-grid"></div>
+    </section>
+
+    <script src="{% static 'LAB1_hobby/api_gallery.js' %}"></script>
+{% endblock %}
