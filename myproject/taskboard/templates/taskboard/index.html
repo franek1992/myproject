@@ -27,6 +27,7 @@
     <h1>TaskBoard</h1>
 
     <form id="task-form" novalidate>
+        {% csrf_token %}
         <input id="task-input" type="text" placeholder="Wpisz nowe zadanie..." maxlength="255">
         <button type="submit">Dodaj</button>
     </form>

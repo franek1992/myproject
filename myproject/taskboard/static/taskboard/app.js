@@ -15,6 +15,10 @@ function getCookie(name) {
     if (parts.length === 2) {
         return parts.pop().split(";").shift();
     }
+    const hiddenInput = document.querySelector(`input[name="${name}"]`);
+    if (hiddenInput && hiddenInput.value) {
+        return hiddenInput.value;
+    }
     return "";
 }
 
